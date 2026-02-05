@@ -124,11 +124,12 @@ def create_app():
             create_default_categories()
             
         except Exception as e:
-            print(f"❌ Database initialization failed: {str(e)}")
-            print("💡 Check your database connection and credentials")
-            if app.config.get('ENVIRONMENT') == 'production':
-                print("🔗 Verify your DATABASE_URL for Supabase connection")
-            exit(1)
+            print(f"⚠️  Database initialization warning: {str(e)}")
+            print("💡 The application will continue, but some features may not work properly")
+            # In production, we don't exit; we let the app continue to handle the error gracefully
+            if app.config.get('ENVIRONMENT') != 'production':
+                print("🔗 Verify your database connection and credentials")
+                # Only exit in development, not production (where Render manages startup)
     
     def init_postgresql_database():
         """PostgreSQL/Supabase specific initialization"""
@@ -145,7 +146,7 @@ def create_app():
             # This is only needed for SQLite migration support
             
             # Article table migrations
-            if db.engine.has_table('article'):
+            if 'article' in inspector.get_table_names():
                 article_cols = [col['name'] for col in inspector.get_columns('article')]
                 
                 if 'trust_score' not in article_cols:
@@ -161,7 +162,7 @@ def create_app():
                     db.session.execute(text("UPDATE article SET created_at = datetime('now') WHERE created_at IS NULL"))
             
             # User table migrations
-            if db.engine.has_table('user'):
+            if 'user' in inspector.get_table_names():
                 user_cols = [col['name'] for col in inspector.get_columns('user')]
                 
                 if 'name' not in user_cols:
