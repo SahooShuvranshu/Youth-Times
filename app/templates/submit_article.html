@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-8">
+  <!-- Header Section -->
+  <div class="newspaper-header text-center mb-8">
+    <h1 class="headline-font text-4xl font-bold typewriter">SUBMIT YOUR STORY</h1>
+    <p class="text-xl mt-4 font-bold uppercase tracking-wider">Share your news with the Youth Times community</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="vintage-card">
+    <form method="post" enctype="multipart/form-data" class="space-y-8">
+      
+      <!-- Title Section -->
+      <div class="space-y-2">
+        <label class="block text-lg font-bold uppercase tracking-wider">Article Title *</label>
+        <input
+          type="text"
+          name="title"
+          placeholder="ENTER A COMPELLING HEADLINE..."
+          required
+          class="vintage-input w-full text-lg"
+        />
+        <p class="text-sm font-bold uppercase">Make it attention-grabbing and informative</p>
+      </div>
+
+      <!-- Category and Tags Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Category -->
+        <div class="space-y-2">
+          <label class="block text-lg font-bold uppercase tracking-wider">Category</label>
+          <select name="category_id" class="vintage-input w-full">
+            <option value="">SELECT A CATEGORY...</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name|upper }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        
+        <!-- Tags -->
+        <div class="space-y-2">
+          <label class="block text-lg font-bold uppercase tracking-wider">Tags</label>
+          <input
+            type="text"
+            name="tags"
+            placeholder="TECHNOLOGY, NEWS, SPORTS, CULTURE..."
+            class="vintage-input w-full"
+          />
+          <p class="text-sm font-bold uppercase">Separate multiple tags with commas</p>
+        </div>
+      </div>
+
+      <!-- Image Upload Section -->
+      <div class="space-y-4">
+        <label class="block text-lg font-bold uppercase tracking-wider">Featured Image</label>
+        <div class="border-3 border-dashed border-black p-6 text-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+          <div class="space-y-2 flex flex-col items-center justify-center">
+            <div class="text-6xl">📷</div>
+            <div>
+              <label for="image" class="cursor-pointer">
+                <span class="vintage-btn">UPLOAD IMAGE</span>
+                <input type="file" id="image" name="image" accept="image/*" class="sr-only" onchange="displayFileName(this); previewImage(event);" />
+              </label>
+            </div>
+            <p class="text-xs font-bold uppercase">PNG, JPG, GIF up to 10MB</p>
+          </div>
+          <!-- Image Preview -->
+          <div id="image-preview-container" class="mt-4 flex justify-center">
+            <img id="image-preview" src="#" alt="Image Preview" class="hidden rounded-xl border-2 border-black max-h-48 object-contain" />
+          </div>
+        </div>
+        <div id="file-name" class="text-sm font-bold hidden"></div>
+      </div>
+
+      <!-- Content Editor Section -->
+      <div class="space-y-4">
+        <div class="flex flex-col space-y-2 md:space-y-0 md:flex-row md:items-center md:justify-between">
+          <label class="block text-lg font-bold uppercase tracking-wider">Article Content *</label>
+          <div class="flex space-x-2">
+            <span class="vintage-btn text-xs">MARKDOWN SUPPORTED</span>
+            <span class="vintage-btn text-xs">HTML IMAGES</span>
+          </div>
+        </div>
+        
+        <!-- Content Editor Toolbar -->
+        <div class="border-3 border-black bg-gray-100 dark:bg-gray-800 p-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="insertMarkdown('**', '**')" class="btn-editor" title="Bold">
+              <strong>B</strong>
+            </button>
+            <button type="button" onclick="insertMarkdown('*', '*')" class="btn-editor" title="Italic">
+              <em>I</em>
+            </button>
+            <button type="button" onclick="insertMarkdown('# ', '')" class="btn-editor" title="Heading">
+              H1
+            </button>
+            <button type="button" onclick="insertMarkdown('## ', '')" class="btn-editor" title="Heading 2">
+              H2
+            </button>
+            <button type="button" onclick="insertMarkdown('- ', '')" class="btn-editor" title="List">
+              •
+            </button>
+            <button type="button" onclick="insertMarkdown('[', '](url)')" class="btn-editor" title="Link">
+              LINK
+            </button>
+            <button type="button" onclick="insertMarkdown('![alt text](', ')')" class="btn-editor" title="Image">
+              IMG
+            </button>
+            <button type="button" onclick="insertMarkdown('`', '`')" class="btn-editor" title="Code">
+              CODE
+            </button>
+            <button type="button" onclick="insertMarkdown('> ', '')" class="btn-editor" title="Quote">
+              QUOTE
+            </button>
+          </div>
+        </div>
+        
+        <!-- Content Textarea -->
+        <div class="relative">
+          <textarea
+            id="content"
+            name="content"
+            rows="16"
+            placeholder="WRITE YOUR ARTICLE HERE...
+
+You can use:
+• **Bold text** and *italic text*
+• # Headings and ## Subheadings  
+• [Links](https://example.com)
+• ![Images](https://example.com/image.jpg)
+• `Code snippets`
+• > Blockquotes
+• - Bullet points
+• HTML tags like <strong>, <em>, <img>, <a>
+
+START WRITING YOUR STORY..."
+            required
+            class="vintage-input w-full leading-relaxed resize-y min-h-[400px]"
+          ></textarea>
+          <div class="absolute bottom-4 right-4 text-sm font-bold" id="char-count">
+            0 CHARACTERS
+          </div>
+        </div>
+        
+        <!-- Formatting Help -->
+        <div class="vintage-card bg-gray-100 dark:bg-gray-800">
+          <h4 class="headline-font text-lg font-bold mb-4 uppercase">Formatting Tips:</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+              <strong class="uppercase">Markdown:</strong>
+              <ul class="mt-2 space-y-1 font-mono">
+                <li>**bold** → <strong>bold</strong></li>
+                <li>*italic* → <em>italic</em></li>
+                <li># Heading → Large heading</li>
+                <li>[text](url) → Links</li>
+              </ul>
+            </div>
+            <div>
+              <strong class="uppercase">HTML:</strong>
+              <ul class="mt-2 space-y-1 font-mono">
+                <li>&lt;img src="url"&gt; → Images</li>
+                <li>&lt;a href="url"&gt;text&lt;/a&gt; → Links</li>
+                <li>&lt;strong&gt;text&lt;/strong&gt; → Bold</li>
+                <li>&lt;em&gt;text&lt;/em&gt; → Italic</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="newspaper-divider">
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button 
+          type="submit" 
+          class="vintage-btn text-2xl px-4 md:px-12 py-3 md:py-6 whitespace-normal"
+        >
+          SUBMIT ARTICLE FOR REVIEW
+        </button>
+        <p class="text-center text-sm mt-4 font-bold uppercase tracking-wider">
+          Your article will be reviewed by our editorial team
+        </p>
+      </div>
+      
+    </form>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+.btn-editor {
+  padding: 8px 12px;
+  background-color: var(--primary-white);
+  border: 2px solid var(--primary-black);
+  color: var(--primary-black);
+  font-family: var(--typewriter-font);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-editor:hover {
+  background-color: var(--primary-black);
+  color: var(--primary-white);
+  box-shadow: 2px 2px 0px var(--primary-black);
+}
+
+.dark .btn-editor {
+  background-color: var(--primary-black);
+  border: 2px solid var(--primary-white);
+  color: var(--primary-white);
+}
+
+.dark .btn-editor:hover {
+  background-color: var(--primary-white);
+  color: var(--primary-black);
+  box-shadow: 2px 2px 0px var(--primary-white);
+}
+
+code {
+  background-color: var(--gray-light);
+  padding: 2px 4px;
+  font-family: var(--typewriter-font);
+  font-size: 12px;
+  border: 1px solid var(--primary-black);
+}
+
+.dark code {
+  background-color: var(--gray-dark);
+  color: var(--primary-white);
+  border: 1px solid var(--primary-white);
+}
+</style>
+
+<!-- JavaScript for Editor Functions -->
+<script>
+function insertMarkdown(start, end) {
+  const textarea = document.getElementById('content');
+  const startPos = textarea.selectionStart;
+  const endPos = textarea.selectionEnd;
+  const selectedText = textarea.value.substring(startPos, endPos);
+  const newText = start + selectedText + end;
+  textarea.value = textarea.value.substring(0, startPos) + newText + textarea.value.substring(endPos);
+  // Set cursor position
+  const newCursorPos = startPos + start.length + selectedText.length;
+  textarea.setSelectionRange(newCursorPos, newCursorPos);
+  textarea.focus();
+  updateCharCount();
+}
+
+function displayFileName(input) {
+  const fileNameDiv = document.getElementById('file-name');
+  if (input.files && input.files[0]) {
+    fileNameDiv.textContent = `SELECTED: ${input.files[0].name.toUpperCase()}`;
+    fileNameDiv.classList.remove('hidden');
+  } else {
+    fileNameDiv.classList.add('hidden');
+  }
+}
+
+function previewImage(event) {
+  const input = event.target;
+  const preview = document.getElementById('image-preview');
+  const container = document.getElementById('image-preview-container');
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      preview.src = e.target.result;
+      preview.classList.remove('hidden');
+    };
+    reader.readAsDataURL(input.files[0]);
+  } else {
+    preview.src = '#';
+    preview.classList.add('hidden');
+  }
+}
+
+function updateCharCount() {
+  const content = document.getElementById('content').value;
+  const charCount = document.getElementById('char-count');
+  charCount.textContent = `${content.length} CHARACTERS`;
+}
+
+// Add event listener for character count
+document.addEventListener('DOMContentLoaded', function() {
+  const contentTextarea = document.getElementById('content');
+  contentTextarea.addEventListener('input', updateCharCount);
+  // Initialize character count
+  updateCharCount();
+});
+</script>
+
+{% endblock %}

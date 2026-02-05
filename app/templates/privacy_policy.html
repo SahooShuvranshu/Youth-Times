@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="vintage-card">
+  <h1 class="headline-font text-3xl font-bold mb-4 text-center headline-underline">Privacy Policy</h1>
+  <p class="mb-4">Youth Times is committed to protecting your privacy and handling your personal information responsibly. This policy explains what data we collect, how we use it, and your rights as a user.</p>
+  <h2 class="text-xl font-bold mb-2 text-center headline-underline">Information We Collect</h2>
+  <ul class="list-disc ml-6 mb-4">
+    <li>Email address (for account management, communication, and notifications)</li>
+    <li>Profile information (bio, location, website, profile image)</li>
+    <li>Articles, comments, and other content you submit</li>
+    <li>Usage analytics, device information, and cookies</li>
+    <li>Feedback and support requests</li>
+  </ul>
+  <h2 class="text-xl font-bold mb-2 text-center headline-underline">How We Use Your Information</h2>
+  <ul class="list-disc ml-6 mb-4">
+    <li>To provide and maintain our journalism platform</li>
+    <li>To communicate with you about your account, updates, and support</li>
+    <li>To improve our services, user experience, and site security</li>
+    <li>To ensure content quality and combat misinformation</li>
+    <li>To comply with legal obligations</li>
+  </ul>
+  <h2 class="text-xl font-bold mb-2 text-center headline-underline">Information Sharing</h2>
+  <p class="mb-4">We never sell your personal information. We may share data only when required by law, to protect our rights or users' safety, or with your explicit consent. Third-party services (e.g., analytics, hosting) may process data as needed for site operation.</p>
+  <h2 class="text-xl font-bold mb-2 text-center headline-underline">Data Security</h2>
+  <p class="mb-4">We implement industry-standard security measures to protect your information, including encryption, access controls, and regular audits.</p>
+  <h2 class="text-xl font-bold mb-2 text-center headline-underline">Your Rights</h2>
+  <ul class="list-disc ml-6 mb-4">
+    <li>Request access to your personal data</li>
+    <li>Request correction or deletion of your data</li>
+    <li>Withdraw consent for data processing</li>
+    <li>Contact us for privacy concerns or questions</li>
+  </ul>
+  <p class="mb-4">To exercise your rights or for any privacy-related inquiries, contact us at <strong>contact.youthtimes@gmail.com</strong>.</p>
+</div>
+{% endblock %}
+<style>
+  .headline-underline {
+    position: relative;
+  }
+  .headline-underline:after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #222;
+    margin: 0.5rem auto 0 auto;
+    border-radius: 2px;
+  }
+  .dark .headline-underline:after {
+    background: #f8f8f8;
+  }
+</style>
+<style>
+  .policy-list {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0 auto 1.5rem auto;
+    max-width: 600px;
+    text-align: left;
+    font-size: 1.1rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    box-sizing: border-box;
+  }
+  .policy-list li {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+  @media (max-width: 600px) {
+    .policy-list {
+      font-size: 1rem;
+      padding-left: 1rem;
+    }
+    .policy-list li {
+      margin-bottom: 0.75rem;
+    }
+  }
+</style>

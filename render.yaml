@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: youth-times
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python run.py"
+    envVars:
+      # Flask Configuration
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        value: your-super-secret-production-key
+      - key: SECURITY_PASSWORD_SALT
+        value: your-security-salt
+      
+      # Default Admin Credentials
+      - key: DEFAULT_ADMIN_USERNAME
+        value: admin
+      - key: DEFAULT_ADMIN_PASSWORD
+        value: YourSecureAdminPassword123!
+      - key: DEFAULT_ADMIN_EMAIL
+        value: admin@youthtimes.com
+      - key: DEFAULT_ADMIN_NAME
+        value: Youth Times Administrator
+      
+      # Database (Render auto-provides DATABASE_URL for PostgreSQL)
+      # - key: DATABASE_URL
+      #   Auto-provided by Render
+      
+      # Email Configuration
+      - key: SMTP_SERVER
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USERNAME
+        value: your-email@gmail.com
+      - key: SMTP_PASSWORD
+        value: your-gmail-app-password
+      - key: EMAIL_SENDER
+        value: noreply@youthtimes.com
+      - key: MAIL_USE_TLS
+        value: True
+      
+      # OAuth Configuration
+      - key: GOOGLE_CLIENT_ID
+        value: your-google-client-id
+      - key: GOOGLE_CLIENT_SECRET
+        value: your-google-client-secret
+      
+      # Production URL for OAuth redirects
+      - key: PRODUCTION_URL
+        value: https://youth-times.onrender.com
+      
+      # Third-party API Keys
+      - key: OPENWEATHER_API_KEY
+        value: your-openweather-api-key
+      - key: CLOUDINARY_URL
+        value: cloudinary://api_key:api_secret@cloud_name
+      
+      # Server Configuration
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: DEBUG
+        value: False
+      - key: TESTING
+        value: False

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="vintage-card">
+<h1 class="headline-font text-3xl font-bold mb-4 text-center headline-underline">Terms of Service</h1>
+<p class="mb-4">By using Youth Times, you agree to these terms and our community guidelines. Please read carefully to understand your responsibilities and our policies.</p>
+<h2 class="text-xl font-bold mb-2 text-center headline-underline">User Responsibilities</h2>
+<ul class="list-disc ml-6 mb-4">
+  <li>Provide accurate and truthful information</li>
+  <li>Respect intellectual property rights</li>
+  <li>Follow community guidelines and journalistic ethics</li>
+  <li>Report inappropriate content</li>
+  <li>Comply with all applicable laws and regulations</li>
+</ul>
+<h2 class="text-xl font-bold mb-2 text-center headline-underline">Content Guidelines</h2>
+<ul class="list-disc ml-6 mb-4">
+  <li>All submitted content must be original or properly attributed</li>
+  <li>No plagiarism, hate speech, or misinformation</li>
+  <li>Articles must meet basic journalistic standards</li>
+  <li>Respect privacy of individuals</li>
+  <li>Do not post illegal, harmful, or offensive material</li>
+</ul>
+<h2 class="text-xl font-bold mb-2 text-center headline-underline">Account Management</h2>
+<ul class="list-disc ml-6 mb-4">
+  <li>You are responsible for your account security</li>
+  <li>One account per person</li>
+  <li>We reserve the right to suspend or terminate accounts for violations</li>
+  <li>Keep your contact information up to date</li>
+</ul>
+<h2 class="text-xl font-bold mb-2 text-center headline-underline">Content Moderation & Liability</h2>
+<p class="mb-4">We reserve the right to review, edit, or remove content that violates our guidelines. Youth Times is provided "as is" without warranties. We are not liable for user-generated content. We may update these terms at any time; continued use constitutes acceptance of changes.</p>
+<h2 class="text-xl font-bold mb-2 text-center headline-underline">Contact</h2>
+<p class="mb-4">For any questions or concerns about these terms, contact us at <strong>contact.youthtimes@gmail.com</strong>.</p>
+</div>
+{% endblock %}
+<style>
+  .headline-underline {
+    position: relative;
+  }
+  .headline-underline:after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #222;
+    margin: 0.5rem auto 0 auto;
+    border-radius: 2px;
+  }
+  .dark .headline-underline:after {
+    background: #f8f8f8;
+  }
+</style>
+<style>
+  .policy-list {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0 auto 1.5rem auto;
+    max-width: 600px;
+    text-align: left;
+    font-size: 1.1rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    box-sizing: border-box;
+  }
+  .policy-list li {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+  @media (max-width: 600px) {
+    .policy-list {
+      font-size: 1rem;
+      padding-left: 1rem;
+    }
+    .policy-list li {
+      margin-bottom: 0.75rem;
+    }
+  }
+</style>
